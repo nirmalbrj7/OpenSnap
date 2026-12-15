@@ -1,0 +1,221 @@
+/* OpenSnap site. The same palette as the extension: a green cutting mat, paper, ink,
+   a yellow marker for the one main action and proof red for marks. No web fonts and
+   no third-party requests, like the extension itself. */
+
+:root {
+  --mat: #2f5d50;
+  --mat-deep: #244a40;
+  --mat-line: rgb(255 255 255 / 0.09);
+  --mat-line-major: rgb(255 255 255 / 0.17);
+  --paper: #f3f5f2;
+  --paper-2: #e8ece7;
+  --ink: #1b2421;
+  --ink-soft: #4a5752;
+  --marker: #ffcc33;
+  --proof: #d93a2b;
+  --rule: #c9d1cc;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--font);
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--mat); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 3px solid var(--marker); outline-offset: 2px; border-radius: 3px; }
+.mat :focus-visible { outline-color: var(--marker); }
+
+h1, h2 { line-height: 1.15; letter-spacing: -0.015em; margin: 0 0 0.6em; }
+h1 { font-size: clamp(2.25rem, 5vw, 3.5rem); font-weight: 750; max-width: 14ch; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; }
+p { margin: 0 0 1em; max-width: 66ch; }
+
+code {
+  font: 0.9em var(--mono);
+  background: rgb(27 36 33 / 0.07);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+kbd {
+  display: inline-block;
+  min-width: 1.75em;
+  padding: 0.05em 0.45em;
+  font: 600 0.85em/1.5 var(--font);
+  text-align: center;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-bottom-width: 3px;
+  border-radius: 6px;
+}
+
+.wrap { width: min(100% - 2.5rem, 72rem); margin-inline: auto; }
+/* Text sections share the wide sections' left edge and keep a readable measure. */
+.narrow > * { max-width: 46rem; }
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: var(--marker);
+  color: var(--ink);
+  padding: 0.5rem 0.9rem;
+  z-index: 10;
+  border-radius: 6px;
+}
+.skip:focus { top: 0.75rem; }
+
+/* Top bar */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgb(243 245 242 / 0.94);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--rule);
+}
+.bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.55rem; font-weight: 700; color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+.brand img { border-radius: 6px; }
+.bar nav { display: flex; gap: 1.25rem; }
+.bar nav a { color: var(--ink); text-decoration: none; font-size: 0.95rem; }
+.bar nav a:hover,
+.bar nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--proof); text-decoration-thickness: 2px; }
+
+/* The cutting mat: the stage the editor draws on, reused as the site's surface. */
+.mat {
+  color: #fff;
+  background-color: var(--mat);
+  background-image:
+    linear-gradient(var(--mat-line-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-line-major) 1px, transparent 1px),
+    linear-gradient(var(--mat-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mat-line) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-position: -1px -1px;
+}
+.mat a { color: #fff; }
+
+.hero { padding: clamp(3rem, 7vw, 5.5rem) 0 0; overflow: hidden; }
+.hero-text { max-width: 44rem; }
+.lede { font-size: clamp(1.1rem, 2vw, 1.3rem); color: rgb(255 255 255 / 0.9); max-width: 40ch; }
+.small { font-size: 0.9rem; }
+.hero .small { color: rgb(255 255 255 / 0.75); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 1rem; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.35rem;
+  border-radius: 8px;
+  font-weight: 650;
+  text-decoration: none;
+  border: 2px solid transparent;
+}
+.button.primary { background: var(--marker); color: var(--ink); box-shadow: 0 3px 0 #c99b12; }
+.button.primary:hover { background: #ffd54f; }
+.button.primary:active { transform: translateY(2px); box-shadow: 0 1px 0 #c99b12; }
+.mat .button.ghost { color: #fff; border-color: rgb(255 255 255 / 0.55); }
+.mat .button.ghost:hover { border-color: #fff; background: rgb(255 255 255 / 0.08); }
+
+/* The screenshot sits on the mat like a sheet ready to mark up, running off the bottom edge. */
+.shot {
+  margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+  background: #fff;
+  border-radius: 10px 10px 0 0;
+  padding: 6px 6px 0;
+  box-shadow: 0 -2px 0 rgb(0 0 0 / 0.06), 0 30px 60px -20px rgb(0 0 0 / 0.45);
+}
+.shot img { border-radius: 6px 6px 0 0; }
+
+.band { padding: clamp(3rem, 6vw, 5rem) 0; }
+.paper-2 { background: var(--paper-2); }
+
+.split { display: grid; gap: 3rem; align-items: center; }
+@media (min-width: 52rem) {
+  .split { grid-template-columns: 1.3fr 1fr; }
+}
+
+.modes { margin: 0 0 1.5rem; display: grid; gap: 1.1rem; }
+.modes dt { font-weight: 700; font-size: 1.1rem; }
+.modes dd { margin: 0.15rem 0 0; color: var(--ink-soft); max-width: 58ch; }
+.modes > div { padding-left: 1rem; border-left: 3px solid var(--proof); }
+
+.popup { margin: 0; justify-self: center; max-width: 280px; }
+.popup img { border-radius: 10px; border: 1px solid var(--rule); box-shadow: 0 18px 40px -18px rgb(27 36 33 / 0.45); }
+
+.intro { color: var(--ink-soft); }
+
+.keys {
+  list-style: none;
+  margin: 1.75rem 0 2rem;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem 2.5rem;
+}
+@media (min-width: 46rem) {
+  .keys { grid-template-columns: 1fr 1fr; }
+}
+.keys li { display: grid; grid-template-columns: 2.6rem 1fr; gap: 0.85rem; align-items: start; }
+.keys li > kbd { font-size: 1.05rem; min-width: 2.4rem; }
+.keys span { padding-top: 0.15rem; }
+
+.privacy-band { padding: clamp(3rem, 6vw, 5rem) 0; }
+.privacy-band p { color: rgb(255 255 255 / 0.92); }
+.privacy-band code { background: rgb(255 255 255 / 0.14); color: #fff; }
+
+table { width: 100%; border-collapse: collapse; margin: 1.5rem 0 1.75rem; font-size: 0.98rem; }
+caption { text-align: left; font-weight: 700; margin-bottom: 0.5rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.65rem 0.75rem 0.65rem 0; border-bottom: 1px solid rgb(255 255 255 / 0.25); }
+thead th { font-size: 0.9rem; font-weight: 600; color: rgb(255 255 255 / 0.8); }
+tbody th { font-weight: 500; white-space: nowrap; padding-right: 1.25rem; }
+
+.steps { margin: 1.25rem 0 1.5rem; padding-left: 1.4rem; }
+.steps li { margin-bottom: 0.6rem; padding-left: 0.3rem; }
+.steps li::marker { font-weight: 700; color: var(--proof); }
+
+.links { list-style: none; padding: 0; margin: 1.25rem 0 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; }
+
+.foot { border-top: 1px solid var(--rule); padding: 1.75rem 0 2.5rem; font-size: 0.92rem; color: var(--ink-soft); }
+.foot-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+.foot p { margin: 0; }
+.foot p a + a { margin-left: 1.1rem; }
+
+/* Privacy policy page */
+.policy h1 { font-size: clamp(2rem, 4vw, 2.75rem); max-width: none; }
+.policy h2 { font-size: 1.35rem; margin-top: 2.25rem; }
+.policy .updated { color: var(--ink-soft); }
+.policy ul { padding-left: 1.3rem; max-width: 66ch; }
+.policy li { margin-bottom: 0.5rem; }
+
+@media (max-width: 30rem) {
+  .bar nav { gap: 0.9rem; }
+  .brand span { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  .bar, .skip, .actions { display: none; }
+  .mat { background: none; color: var(--ink); }
+  .mat a, .privacy-band p { color: var(--ink); }
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy policy · OpenSnap</title>
+<meta name="description" content="OpenSnap collects nothing. Screenshots stay in your browser and are deleted after a day.">
+<link rel="icon" href="images/icon-32.png" sizes="32x32">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar-inner">
+    <a class="brand" href="./"><img src="images/icon-512.png" alt="" width="28" height="28"> OpenSnap</a>
+    <nav aria-label="Site">
+      <a href="./#install">Install</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="https://github.com/nirmalbrj7/OpenSnap">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="band">
+  <article class="wrap narrow policy">
+    <h1>OpenSnap privacy policy</h1>
+    <p class="updated">Last updated: December 14, 2026</p>
+    <p>OpenSnap is a browser extension for taking and annotating screenshots. It is built so that your screenshots never leave your device.</p>
+    <h2>What OpenSnap collects</h2>
+    <p>Nothing. OpenSnap has no server, no analytics, no crash reporting, no advertising and no account. It makes no network requests.</p>
+    <h2>What stays on your device</h2>
+    <ul>
+      <li><strong>Screenshots</strong> are kept in the browser's local storage (IndexedDB) for up to 24 hours, so the editor can reopen them if you reload the tab. Older captures are deleted automatically the next time you take a screenshot.</li>
+      <li><strong>Annotations</strong> you draw are saved alongside the screenshot for the same period. If you close or reload the editor right after a change, that last change is also kept briefly in the extension's own local storage, so it isn't lost; it is removed when the screenshot is opened again, or after a day.</li>
+      <li><strong>Settings</strong> such as your default file format are stored with <code>chrome.storage.local</code>, which is not synced to your browser account.</li>
+      <li><strong>Files you download</strong> are saved where you choose. OpenSnap does not keep a copy.</li>
+    </ul>
+    <p>Removing the extension deletes everything it stored.</p>
+    <h2>Page access</h2>
+    <p>OpenSnap uses the <code>activeTab</code> permission. It can only see the tab you are on, and only after you click its toolbar button or use one of its keyboard shortcuts. It does not run on pages in the background and has no host permissions.</p>
+    <h2>Changes</h2>
+    <p>Any change to this policy will be published in this file in the project's repository, with the date at the top updated.</p>
+    <h2>Contact</h2>
+    <p>Questions about privacy can be asked in a <a href="https://github.com/nirmalbrj7/opensnap/issues">GitHub issue</a>.</p>
+  </article>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p>OpenSnap 1.0.0. This page is generated from <a href="https://github.com/nirmalbrj7/OpenSnap/blob/main/PRIVACY.md">PRIVACY.md</a> in the repository.</p>
+    <p><a href="./">Home</a> <a href="https://github.com/nirmalbrj7/OpenSnap">GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>
