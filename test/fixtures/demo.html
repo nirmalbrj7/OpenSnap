@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Harbourline Ferries: account settings</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 Georgia, "Times New Roman", serif; color: #1d2733; background: #eef2f6; }
+  nav { background: #0c3b5e; color: #fff; padding: 14px 40px; display: flex; gap: 28px; align-items: center; font-family: system-ui, sans-serif; }
+  nav b { font-size: 20px; margin-right: auto; }
+  main { max-width: 980px; margin: 32px auto; display: grid; grid-template-columns: 1fr 300px; gap: 24px; padding: 0 24px; }
+  .card { background: #fff; border-radius: 8px; padding: 24px 28px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  h2 { font-size: 19px; margin: 0 0 12px; font-family: system-ui, sans-serif; }
+  label { display: block; font: 600 13px system-ui, sans-serif; color: #4d5b69; margin-top: 16px; }
+  .field { border: 1px solid #c9d3dd; border-radius: 6px; padding: 10px 12px; margin-top: 6px; font-family: system-ui, sans-serif; }
+  button { margin-top: 22px; background: #d1642c; color: #fff; border: 0; border-radius: 6px; padding: 12px 20px; font: 600 15px system-ui, sans-serif; }
+  .trip { border-top: 1px solid #e3e8ee; padding: 12px 0; font-family: system-ui, sans-serif; font-size: 15px; }
+  .trip:first-of-type { border-top: 0; }
+  .muted { color: #6b7886; }
+  section { margin-bottom: 24px; }
+</style>
+</head>
+<body>
+<nav><b>Harbourline</b><span>Timetable</span><span>Fares</span><span>My trips</span></nav>
+<main>
+  <div>
+    <section class="card">
+      <h1>Account settings</h1>
+      <p class="muted">Changes apply to all future bookings.</p>
+      <label>Full name</label><div class="field">Sam Rivera</div>
+      <label>Email</label><div class="field">sam.rivera@example.org</div>
+      <label>Card on file</label><div class="field">Visa ending 4242, expires 08/29</div>
+      <button>Save changes</button>
+    </section>
+    <section class="card">
+      <h2>Travel preferences</h2>
+      <p>Seat near a window on morning crossings. Bicycle storage on weekends.</p>
+      <p class="muted">Preferences are shared with the crew on the day of travel.</p>
+    </section>
+  </div>
+  <aside class="card">
+    <h2>Upcoming trips</h2>
+    <div class="trip">Halifax to Dartmouth<br><span class="muted">Mon 7:45 AM, 2 adults</span></div>
+    <div class="trip">Dartmouth to Halifax<br><span class="muted">Mon 5:30 PM, 2 adults</span></div>
+    <div class="trip">Halifax to McNabs Island<br><span class="muted">Sat 10:00 AM, 1 adult, 1 bike</span></div>
+  </aside>
+</main>
+</body>
+</html>
