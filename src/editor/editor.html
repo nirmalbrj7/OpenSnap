@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenSnap editor</title>
+  <link rel="icon" href="../icons/icon-32.png">
+  <link rel="stylesheet" href="editor.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="../icons/icon-32.png" alt="" width="22" height="22">
+      <span class="brand-name">OpenSnap</span>
+    </div>
+    <p class="doc-title" id="doc-title" title=""></p>
+    <div class="group" role="group" aria-label="History">
+      <button class="icon-btn" id="undo" aria-label="Undo (Ctrl+Z)" title="Undo (Ctrl+Z)" disabled>
+        <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+      </button>
+      <button class="icon-btn" id="redo" aria-label="Redo (Ctrl+Shift+Z)" title="Redo (Ctrl+Shift+Z)" disabled>
+        <svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>
+      </button>
+    </div>
+    <div class="group zoom" role="group" aria-label="Zoom">
+      <button class="icon-btn" id="zoom-out" aria-label="Zoom out (-)" title="Zoom out (-)">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+      </button>
+      <button class="zoom-value" id="zoom-fit" title="Fit to window (Ctrl+0)">100%</button>
+      <button class="icon-btn" id="zoom-in" aria-label="Zoom in (+)" title="Zoom in (+)">
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
+      </button>
+    </div>
+    <div class="group export" role="group" aria-label="Export">
+      <button class="btn" id="copy" title="Copy image (Ctrl+C)">Copy</button>
+      <div class="save">
+        <button class="btn primary" id="download" title="Download (Ctrl+S)">Download</button>
+        <label class="visually-hidden" for="format">File format</label>
+        <select id="format">
+          <option value="png">PNG</option>
+          <option value="jpeg">JPEG</option>
+          <option value="webp">WebP</option>
+          <option value="pdf">PDF</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <nav class="rail" aria-label="Tools">
+    <div class="tools" role="radiogroup" aria-label="Tool" id="tools"></div>
+    <div class="rail-sep"></div>
+    <div class="swatches" id="swatches">
+      <div class="swatch-set" role="radiogroup" aria-label="Color" id="swatch-set"></div>
+      <label class="custom-color" title="Custom color">
+        <input type="color" id="color-input" value="#d93a2b" aria-label="Custom color">
+      </label>
+    </div>
+    <div class="rail-sep"></div>
+    <div class="sizes" role="radiogroup" aria-label="Stroke and text size" id="sizes"></div>
+    <button class="toggle" id="fill" aria-pressed="false" title="Filled shapes (F)" aria-label="Filled shapes (F)">
+      <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg>
+    </button>
+  </nav>
+
+  <main class="stage" id="stage">
+    <div class="sheet" id="sheet" hidden>
+      <canvas id="base"></canvas>
+      <canvas id="overlay"></canvas>
+    </div>
+
+    <section class="empty" id="empty" hidden>
+      <h1>Annotate an image</h1>
+      <p>Drop an image here, paste one with Ctrl+V, or choose a file. To take a screenshot, use the OpenSnap button in your toolbar.</p>
+      <label class="btn primary file-btn">Choose an image<input type="file" id="file" accept="image/*"></label>
+    </section>
+
+    <div class="cropbar" id="cropbar" hidden>
+      <span>Drag to choose the part to keep.</span>
+      <button class="btn" id="crop-reset">Show whole image</button>
+      <button class="btn" id="crop-cancel">Cancel</button>
+      <button class="btn primary" id="crop-apply">Apply crop</button>
+    </div>
+  </main>
+
+  <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+  <div class="drop-hint" id="drop-hint" hidden>Drop to open the image</div>
+
+  <script type="module" src="editor.js"></script>
+</body>
+</html>
