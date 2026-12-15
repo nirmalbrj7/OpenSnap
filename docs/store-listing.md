@@ -44,4 +44,4 @@ Take screenshots of the current tab and annotate them.
 
 ## Data use disclosures
 
-OpenSnap does not collect or transmit any user data. Tick "I do not collect" for every category. Privacy policy URL: `https://github.com/nirmalbrj7/opensnap/blob/main/PRIVACY.md`.
+OpenSnap does not collect or transmit any user data. Tick "I do not collect" for every category. Privacy policy URL: `https://nirmalbrj7.github.io/OpenSnap/privacy.html` (built from `PRIVACY.md`).

@@ -11,6 +11,12 @@
 </p>
 
 <p align="center">
+  <a href="https://nirmalbrj7.github.io/OpenSnap/"><strong>Website</strong></a> ·
+  <a href="https://nirmalbrj7.github.io/OpenSnap/privacy.html">Privacy policy</a> ·
+  <a href="https://github.com/nirmalbrj7/opensnap/releases/latest">Download</a>
+</p>
+
+<p align="center">
   <a href="https://github.com/nirmalbrj7/opensnap/actions/workflows/ci.yml"><img src="https://github.com/nirmalbrj7/opensnap/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
   <a href="https://github.com/nirmalbrj7/opensnap/releases/latest"><img src="https://img.shields.io/github/v/release/nirmalbrj7/opensnap" alt="Latest release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2f5d50" alt="MIT license"></a>
@@ -116,7 +122,7 @@ On macOS use Cmd instead of Ctrl.
 
 ## Privacy
 
-OpenSnap has no server, no analytics and no account. Screenshots stay in your browser's local storage for up to a day so the editor can reopen them, and then they are deleted. Read the full [privacy policy](PRIVACY.md).
+OpenSnap has no server, no analytics and no account. Screenshots stay in your browser's local storage for up to a day so the editor can reopen them, and then they are deleted. Read the full [privacy policy](PRIVACY.md), also published on the [website](https://nirmalbrj7.github.io/OpenSnap/privacy.html).
 
 ### Permissions
 
@@ -139,6 +145,7 @@ npm run lint         # ESLint
 npm test             # unit tests (node:test)
 npm run build        # dist/opensnap and dist/opensnap-<version>.zip
 npm run test:e2e     # loads the build in Chrome and checks every capture mode and export
+npm run site         # builds the website into dist/site
 ```
 
 The extension is plain JavaScript modules with no runtime dependencies and no bundler, so the code you read is the code that runs.
@@ -152,8 +159,9 @@ src/
   popup/               toolbar popup
   options/             settings page
   lib/                 shared, unit-tested modules
+site/                  website pages, published to GitHub Pages
 test/                  unit tests and test pages
-scripts/               build, zip, manifest check and browser tests
+scripts/               build, zip, manifest check, website and browser tests
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) to get started, and [docs/store-listing.md](docs/store-listing.md) for store submission notes.

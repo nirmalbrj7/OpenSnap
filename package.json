@@ -23,6 +23,7 @@
     "test:e2e": "node scripts/e2e.mjs",
     "check:manifest": "node scripts/check-manifest.mjs",
     "build": "node scripts/build.mjs",
+    "site": "node scripts/site.mjs",
     "ci": "npm run lint && npm run check:manifest && npm test && npm run build"
   },
   "devDependencies": {

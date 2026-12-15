@@ -157,10 +157,56 @@ function afterChange() {
 function scheduleSave() {
   if (!state.captureId) return;
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
-    updateCapture(state.captureId, { doc: snapshot() }).catch(() => {});
-  }, 400);
+  saveTimer = setTimeout(saveNow, 400);
 }
+
+function saveNow() {
+  clearTimeout(saveTimer);
+  saveTimer = null;
+  if (state.captureId && state.doc) updateCapture(state.captureId, { doc: snapshot() }).catch(() => {});
+}
+
+/*
+ * A database write can't finish while the tab is closing or reloading, so a change made
+ * in the last moment is also kept in localStorage, which writes at once. The next time
+ * this capture opens, that copy is used and removed. It stays on this device like the
+ * capture itself, and copies older than a day are deleted.
+ */
+const PENDING = 'opensnap-pending:';
+const PENDING_KEEP_MS = 24 * 60 * 60 * 1000;
+
+window.addEventListener('pagehide', () => {
+  if (!saveTimer || !state.captureId || !state.doc) return;
+  try {
+    localStorage.setItem(PENDING + state.captureId, JSON.stringify({ t: Date.now(), doc: snapshot() }));
+  } catch {
+    // Storage full or unavailable: the database save below is the fallback.
+  }
+  saveNow();
+});
+
+function takePendingDoc(id) {
+  let doc = null;
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (!key.startsWith(PENDING)) continue;
+      let item = null;
+      try {
+        item = JSON.parse(localStorage.getItem(key) || 'null');
+      } catch {
+        // A damaged copy is removed below.
+      }
+      if (key === PENDING + id && item?.doc) doc = item.doc;
+      if (key === PENDING + id || !item || Date.now() - item.t > PENDING_KEEP_MS) localStorage.removeItem(key);
+    }
+  } catch {
+    return null;
+  }
+  return doc;
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden' && saveTimer) saveNow();
+});
 
 function newId() {
   return `s${nextId++}`;
@@ -1070,7 +1116,7 @@ async function start() {
     const rec = await getCapture(id).catch(() => null);
     if (rec?.blob) {
       state.captureId = id;
-      await loadImage(rec.blob, rec, rec.doc);
+      await loadImage(rec.blob, rec, takePendingDoc(id) || rec.doc);
       if (rec.truncated) {
         notify('This page is taller than a browser image can be, so OpenSnap captured the top part.', { ms: 8000 });
       }

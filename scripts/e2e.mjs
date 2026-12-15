@@ -160,10 +160,11 @@ try {
     const pts = bands.map((_, i) => [40 * DPR, (60 + i * 500 + 250) * DPR]);
     const got = await pixels(editor, pts);
     got.forEach((rgb, i) => assert.ok(near(rgb, bands[i]), `band ${i + 1}: got ${rgb}`));
-    const [head] = await pixels(editor, [[300 * DPR, 30 * DPR]]);
+    // Sample the header at its right edge, clear of its text, whose width depends on the system font.
+    const [head] = await pixels(editor, [[(view.w - 8) * DPR, 30 * DPR]]);
     assert.ok(near(head, [255, 0, 255]), `header at top: ${head}`);
     // Lower down, where a repeated sticky header would land, the band colour must show instead.
-    const repeat = await pixels(editor, [[300 * DPR, (60 + view.h + 20) * DPR]]);
+    const repeat = await pixels(editor, [[(view.w - 8) * DPR, (60 + view.h + 20) * DPR]]);
     assert.ok(!near(repeat[0], [255, 0, 255]), 'sticky header repeated');
     const scroll = await page.evaluate(() => scrollY);
     assert.equal(scroll, 700, 'scroll position restored');
@@ -360,8 +361,15 @@ try {
   });
 
   await step('annotations survive a reload', async () => {
+    const before = await editor.evaluate(() => window.__opensnapEditor.state.doc.shapes.length);
     await editor.reload({ waitUntil: 'load' });
-    await editor.waitForFunction(() => window.__opensnapEditor?.state.doc?.shapes.length === 7, { timeout: 10000 });
+    try {
+      await editor.waitForFunction((n) => window.__opensnapEditor?.state.doc?.shapes.length === n, { timeout: 10000 }, before);
+    } catch (err) {
+      const after = await editor.evaluate(() => window.__opensnapEditor?.state.doc?.shapes.length ?? null);
+      throw new Error(`expected ${before} annotations after reload, got ${after}`, { cause: err });
+    }
+    assert.equal(before, 7);
   });
   await editor.close();
   await page.close();
