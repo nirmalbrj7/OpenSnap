@@ -14,11 +14,13 @@ First release.
 - Full-page capture stitches scrolled screens into one image, hides sticky headers and floating buttons after the first screen, handles pages that scroll an inner panel, and puts the page back where it was.
 - Annotation editor with arrow, line, rectangle, ellipse, pen, highlighter, text, numbered steps, blur (pixelate) and crop.
 - Select, move, resize, recolor, nudge and delete annotations; unlimited undo and redo; zoom and fit.
+- Annotations are saved as you work and are still there after a reload, including a change made just before closing or reloading the editor.
 - Export to PNG, JPEG, WebP and PDF, and copy to the clipboard.
 - Open, drop or paste any image to annotate it.
 - Keyboard shortcuts for every capture mode and every tool.
 - Settings for default format, image quality, asking where to save, and full-page timing.
 - Works in Chrome and Microsoft Edge (Manifest V3), with only the `activeTab`, `scripting`, `downloads` and `storage` permissions.
+- Project website with install steps and the privacy policy, published with GitHub Pages.
 
 [Unreleased]: https://github.com/nirmalbrj7/opensnap/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/nirmalbrj7/opensnap/releases/tag/v1.0.0

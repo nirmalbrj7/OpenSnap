@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenSnap: free screenshots and annotation for Chrome and Edge</title>
+<meta name="description" content="Capture a full page, an area or what's on screen, then add arrows, text, highlights and blur. Free and open source, with no account, watermark or upload.">
+<meta property="og:title" content="OpenSnap: free screenshots and annotation">
+<meta property="og:description" content="Full-page, area and visible screenshots with arrows, text, highlights, blur and crop. No account, watermark or upload.">
+<meta property="og:image" content="{{siteUrl}}images/editor.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="images/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="images/icon-512.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap bar-inner">
+    <a class="brand" href="./"><img src="images/icon-512.png" alt="" width="28" height="28"> OpenSnap</a>
+    <nav aria-label="Site">
+      <a href="#install">Install</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="{{repo}}">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="mat hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <h1>Screenshot the whole page, then mark it up.</h1>
+        <p class="lede">OpenSnap is a free, open-source extension for Chrome and Edge. Every annotation tool and every export format is included, with no account, watermark or upload.</p>
+        <div class="actions">
+          <a class="button primary" href="{{zipUrl}}">Download OpenSnap {{version}}</a>
+          <a class="button ghost" href="{{repo}}">View the source</a>
+        </div>
+        <p class="small">Free under the MIT license. Store listings aren't live yet, so you install it from the zip in a few steps.</p>
+      </div>
+      <figure class="shot">
+        <img src="images/editor.png" width="1600" height="966" alt="The OpenSnap editor. A travel booking page has its email and card number blurred, a button boxed in red with an arrow and a note, and a trip highlighted with a numbered step.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="capture">
+    <div class="wrap split">
+      <div>
+        <h2 id="capture">Capture what you need</h2>
+        <dl class="modes">
+          <div>
+            <dt>Full page</dt>
+            <dd>Scrolls the page and joins it into one tall image. Sticky headers and chat buttons are hidden after the first screen, so they appear once. Web apps that scroll an inner panel work too.</dd>
+          </div>
+          <div>
+            <dt>Select an area</dt>
+            <dd>Drag a box over the part you want. Press Esc to cancel.</dd>
+          </div>
+          <div>
+            <dt>Visible part</dt>
+            <dd>Exactly what's on screen, at your display's full sharpness.</dd>
+          </div>
+        </dl>
+        <p>Each one has a shortcut: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> for the full page, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> to select an area and <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> for the visible part. On a Mac, use <kbd>Option</kbd> in place of <kbd>Alt</kbd>.</p>
+      </div>
+      <figure class="popup">
+        <img src="images/popup.png" width="560" height="558" alt="The OpenSnap toolbar popup with buttons for visible part, full page and select area, each with its shortcut.">
+      </figure>
+    </div>
+  </section>
+
+  <section class="band paper-2" aria-labelledby="annotate">
+    <div class="wrap">
+      <h2 id="annotate">Point things out, then hide what's private</h2>
+      <p class="intro">Every tool has a single-key shortcut, the same ones shown in the editor.</p>
+      <ul class="keys">
+        <li><kbd>A</kbd> <span><strong>Arrow</strong> to point at a button, a number or a mistake.</span></li>
+        <li><kbd>R</kbd> <span><strong>Rectangle</strong> and <kbd>O</kbd> ellipse, outlined or filled.</span></li>
+        <li><kbd>L</kbd> <span><strong>Line</strong> and <kbd>P</kbd> freehand pen.</span></li>
+        <li><kbd>T</kbd> <span><strong>Text</strong> with an outline that reads on any background.</span></li>
+        <li><kbd>H</kbd> <span><strong>Highlighter</strong> that tints like a real marker.</span></li>
+        <li><kbd>N</kbd> <span><strong>Numbered steps</strong> for how-to guides.</span></li>
+        <li><kbd>B</kbd> <span><strong>Blur</strong> that pixelates the saved file, so hidden text can't be recovered.</span></li>
+        <li><kbd>C</kbd> <span><strong>Crop</strong> with rule-of-thirds guides.</span></li>
+      </ul>
+      <p>Move, resize, recolor or delete any mark after you draw it. Undo and redo have no limit, and your marks are still there if you reload the editor.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="export">
+    <div class="wrap narrow">
+      <h2 id="export">Save it the way you need it</h2>
+      <p>Download as <strong>PNG</strong>, <strong>JPEG</strong>, <strong>WebP</strong> or <strong>PDF</strong>, or copy the image straight into an email, chat or document. There's no watermark and no export limit. You can also open or paste any image to annotate it, not only screenshots.</p>
+    </div>
+  </section>
+
+  <section class="mat privacy-band" aria-labelledby="privacy">
+    <div class="wrap narrow">
+      <h2 id="privacy">Your screenshots stay on your computer</h2>
+      <p>OpenSnap has no server, no analytics and no account, and it makes no network requests. A screenshot is kept in your browser for up to a day so the editor can reopen it, then it's deleted. Removing the extension removes everything it stored.</p>
+      <table>
+        <caption>The four permissions OpenSnap asks for</caption>
+        <thead><tr><th scope="col">Permission</th><th scope="col">What it's used for</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>activeTab</code></th><td>Capture the tab you're on, only after you click the button or press a shortcut.</td></tr>
+          <tr><th scope="row"><code>scripting</code></th><td>Scroll the page for a full-page capture and show the area selector.</td></tr>
+          <tr><th scope="row"><code>downloads</code></th><td>Save the image you export.</td></tr>
+          <tr><th scope="row"><code>storage</code></th><td>Remember your settings on this device.</td></tr>
+        </tbody>
+      </table>
+      <p>It has no access to any website until you use it. <a href="privacy.html">Read the privacy policy</a>.</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="install">
+    <div class="wrap narrow">
+      <h2 id="install">Install in Chrome or Edge</h2>
+      <ol class="steps">
+        <li><a href="{{zipUrl}}">Download opensnap-{{version}}.zip</a> and unzip it.</li>
+        <li>Open <code>chrome://extensions</code> in Chrome, or <code>edge://extensions</code> in Edge.</li>
+        <li>Turn on <strong>Developer mode</strong>.</li>
+        <li>Click <strong>Load unpacked</strong> and choose the unzipped folder.</li>
+        <li>Pin OpenSnap to the toolbar so it's one click away.</li>
+      </ol>
+      <p class="small">The zip's SHA-256 checksum is on the <a href="{{repo}}/releases/tag/v{{version}}">release page</a>. Browsers don't let any extension capture their own settings pages or the extension stores.</p>
+    </div>
+  </section>
+
+  <section class="band paper-2" aria-labelledby="source">
+    <div class="wrap narrow">
+      <h2 id="source">Open source</h2>
+      <p>OpenSnap is plain JavaScript with no runtime dependencies, so the code you read is the code that runs. It's released under the <a href="{{repo}}/blob/main/LICENSE">MIT license</a>.</p>
+      <ul class="links">
+        <li><a href="{{repo}}/issues/new?template=bug_report.yml">Report a bug</a></li>
+        <li><a href="{{repo}}/issues/new?template=feature_request.yml">Suggest a feature</a></li>
+        <li><a href="{{repo}}/blob/main/CONTRIBUTING.md">Contribute</a></li>
+        <li><a href="{{repo}}/blob/main/SECURITY.md">Report a security problem</a></li>
+        <li><a href="{{repo}}/blob/main/CHANGELOG.md">Read the changelog</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-inner">
+    <p>OpenSnap {{version}}. © 2026 Nirmal Adhikari and OpenSnap contributors.</p>
+    <p><a href="privacy.html">Privacy policy</a> <a href="{{repo}}">GitHub</a></p>
+  </div>
+</footer>
+</body>
+</html>
