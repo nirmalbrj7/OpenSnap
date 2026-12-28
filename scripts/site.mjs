@@ -112,6 +112,9 @@ async function main() {
     await writeFile(join(out, page), fill(template, values));
   }
   await copyFile(join(root, 'site', 'style.css'), join(out, 'style.css'));
+  for (const name of ['ichimatsu.css', 'NDS-LICENSE', 'NDS-NOTICE']) {
+    await copyFile(join(root, 'src', 'design', name), join(out, name));
+  }
   await copyFile(join(root, 'docs', 'screenshots', 'editor.png'), join(out, 'images', 'editor.png'));
   await copyFile(join(root, 'docs', 'screenshots', 'popup.png'), join(out, 'images', 'popup.png'));
   await copyFile(join(root, 'docs', 'icon-512.png'), join(out, 'images', 'icon-512.png'));

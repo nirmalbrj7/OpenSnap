@@ -1,9 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="day">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenSnap settings</title>
   <link rel="icon" href="../icons/icon-32.png">
+  <link rel="stylesheet" href="../design/ichimatsu.css">
   <link rel="stylesheet" href="options.css">
 </head>
 <body>
@@ -13,51 +15,64 @@
       <h1>OpenSnap settings</h1>
     </header>
 
+    <section class="appearance nds-card" aria-labelledby="appearance-title">
+      <div class="nds-pattern brand-strip" aria-hidden="true"></div>
+      <h2 id="appearance-title" class="nds-h4">Appearance</h2>
+      <label class="nds-field" for="appearance">
+        <span class="nds-field__label">Ichimatsu mode</span>
+        <span class="nds-field__control"><select class="nds-field__select native-select" id="appearance">
+          <option value="day">Day</option><option value="night">Night</option>
+          <option value="evening">Evening</option><option value="bright">Bright sun</option>
+        </select></span>
+      </label>
+      <p class="nds-field__help">Changes the interface, not the image or annotation colors.</p>
+      <p id="appearance-status" role="status" class="nds-field__help"></p>
+    </section>
     <form id="form">
-      <fieldset>
+      <fieldset class="nds-card">
         <legend>Saving</legend>
-        <label class="row">
-          <span>Default file format</span>
-          <select name="format">
+        <label class="row nds-field">
+          <span class="nds-field__label">Default file format</span>
+          <span class="nds-field__control"><select class="nds-field__select native-select" name="format">
             <option value="png">PNG (sharpest, larger files)</option>
             <option value="jpeg">JPEG (smaller files)</option>
             <option value="webp">WebP (small and sharp)</option>
             <option value="pdf">PDF</option>
-          </select>
+          </select></span>
         </label>
-        <label class="row">
-          <span>JPEG and WebP quality <output id="quality-out"></output></span>
-          <input type="range" name="quality" min="0.5" max="1" step="0.01">
+        <label class="row nds-field">
+          <span class="nds-field__label">JPEG and WebP quality <output id="quality-out"></output></span>
+          <input class="nds-slider" type="range" name="quality" min="0.5" max="1" step="0.01">
         </label>
-        <label class="check">
+        <label class="check nds-checkbox">
           <input type="checkbox" name="saveAs">
           <span>Ask where to save each file</span>
         </label>
       </fieldset>
 
-      <fieldset>
+      <fieldset class="nds-card">
         <legend>Full-page capture</legend>
-        <label class="check">
+        <label class="check nds-checkbox">
           <input type="checkbox" name="hideFixed">
           <span>Hide sticky headers and floating buttons after the first screen, so they don't repeat down the page</span>
         </label>
-        <label class="row">
-          <span>Wait before each screen <output id="delay-out"></output></span>
-          <input type="range" name="frameDelay" min="0" max="1500" step="50">
+        <label class="row nds-field">
+          <span class="nds-field__label">Wait before each screen <output id="delay-out"></output></span>
+          <input class="nds-slider" type="range" name="frameDelay" min="0" max="1500" step="50">
         </label>
-        <p class="help">Raise the wait if images or animations on a page haven't finished loading in your captures.</p>
+        <p class="help nds-field__help">Raise the wait if images or animations on a page haven't finished loading in your captures.</p>
       </fieldset>
 
-      <fieldset>
+      <fieldset class="nds-card">
         <legend>Keyboard shortcuts</legend>
         <ul class="shortcuts" id="shortcuts"></ul>
-        <p class="help">To change them, open <code id="shortcut-page">chrome://extensions/shortcuts</code> in a new tab.</p>
+        <p class="help nds-field__help">To change them, open <code id="shortcut-page">chrome://extensions/shortcuts</code> in a new tab.</p>
       </fieldset>
     </form>
 
     <p class="saved" id="saved" role="status" aria-live="polite"></p>
 
-    <section class="privacy">
+    <section class="privacy nds-card">
       <h2>Privacy</h2>
       <p>OpenSnap has no account, no analytics and no server. Screenshots are kept in this browser for up to a day so the editor can reopen them, then deleted. Files are only saved where you download them.</p>
     </section>

@@ -1,3 +1,4 @@
+import { initAppearance } from '../design/appearance.js';
 import { renderDoc, drawShape, measureText, FONT_STACK } from './render.js';
 import {
   normalizeRect,
@@ -13,6 +14,8 @@ import { buildFilename } from '../lib/filename.js';
 import { jpegToPdf } from '../lib/pdf.js';
 import { getCapture, updateCapture } from '../lib/store.js';
 import { loadSettings, FORMATS } from '../lib/settings.js';
+
+void initAppearance();
 
 /* ---------- Tool and palette definitions ---------- */
 
@@ -65,6 +68,11 @@ const SIZES = [
 
 const $ = (id) => document.getElementById(id);
 const stage = $('stage');
+const topbar = document.querySelector('.topbar');
+new ResizeObserver(() => {
+  document.documentElement.style.setProperty('--actual-top-h', topbar.offsetHeight + 'px');
+  if (state.fitMode && state.doc) { layout(); renderOverlay(); }
+}).observe(topbar);
 const sheet = $('sheet');
 const base = $('base');
 const overlay = $('overlay');
@@ -232,8 +240,9 @@ function layout() {
 function fitZoom() {
   const v = view();
   const s = state.doc.scale;
-  const availW = stage.clientWidth - 64;
-  const availH = stage.clientHeight - 64;
+  const stageStyle = getComputedStyle(stage);
+  const availW = stage.clientWidth - parseFloat(stageStyle.paddingLeft) - parseFloat(stageStyle.paddingRight);
+  const availH = stage.clientHeight - parseFloat(stageStyle.paddingTop) - parseFloat(stageStyle.paddingBottom);
   const cssW = v.w / s;
   const cssH = v.h / s;
   const byWidth = availW / cssW;
@@ -354,7 +363,7 @@ function buildRail() {
   const tools = $('tools');
   for (const t of TOOLS) {
     const b = document.createElement('button');
-    b.className = 'tool';
+    b.className = 'tool nds-icon-btn';
     b.dataset.tool = t.id;
     b.setAttribute('role', 'radio');
     b.setAttribute('aria-label', `${t.label} (${t.key})`);
@@ -381,7 +390,7 @@ function buildRail() {
   const sizes = $('sizes');
   SIZES.forEach((s, i) => {
     const b = document.createElement('button');
-    b.className = 'size';
+    b.className = 'size nds-icon-btn';
     b.setAttribute('role', 'radio');
     b.setAttribute('aria-label', `${s.label} size`);
     b.title = `${s.label} size (${i + 1})`;
@@ -391,6 +400,20 @@ function buildRail() {
   });
 
   $('fill').addEventListener('click', () => setFill(!state.fill));
+  for (const group of [tools, sw, sizes]) {
+    group.addEventListener('keydown', (event) => {
+      const radios = [...group.querySelectorAll('[role=radio]')];
+      const index = radios.indexOf(event.target);
+      const direction = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 }[event.key];
+      if (index < 0 || (direction === undefined && !['Home', 'End'].includes(event.key))) return;
+      event.preventDefault();
+      event.stopPropagation();
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? radios.length - 1
+        : (index + direction + radios.length) % radios.length;
+      radios[next].click();
+      radios[next].focus();
+    });
+  }
   syncRail();
 }
 
@@ -398,6 +421,11 @@ function syncRail() {
   for (const b of document.querySelectorAll('.tool')) b.setAttribute('aria-checked', String(b.dataset.tool === state.tool));
   for (const b of document.querySelectorAll('.swatch')) b.setAttribute('aria-checked', String(b.dataset.color === state.color));
   document.querySelectorAll('.size').forEach((b, i) => b.setAttribute('aria-checked', String(i === state.sizeIndex)));
+  for (const group of ['tools', 'swatch-set', 'sizes']) {
+    const radios = [...$(group).querySelectorAll('[role=radio]')];
+    const selected = radios.find((b) => b.getAttribute('aria-checked') === 'true') || radios[0];
+    radios.forEach((b) => { b.tabIndex = b === selected ? 0 : -1; });
+  }
   $('fill').setAttribute('aria-pressed', String(state.fill));
   sheet.dataset.tool = state.tool;
 }

@@ -15,15 +15,15 @@
       :host { all: initial; }
       .layer { position: fixed; inset: 0; cursor: crosshair; user-select: none;
         font: 13px/1.3 system-ui, -apple-system, "Segoe UI", sans-serif; }
-      .shade { position: fixed; background: rgba(20, 38, 33, 0.45); pointer-events: none; }
-      .box { position: fixed; outline: 2px solid #ffcc33; box-shadow: 0 0 0 1px rgba(0,0,0,.5);
+      .shade { position: fixed; background: rgba(17, 19, 20, 0.56); pointer-events: none; }
+      .box { position: fixed; outline: 2px solid #FFFFFF; box-shadow: 0 0 0 1px #111314;
         pointer-events: none; display: none; }
-      .size { position: fixed; background: #1b2421; color: #fff; padding: 3px 7px; border-radius: 4px;
+      .size { position: fixed; background: #111314; color: #fff; padding: 3px 7px; border-radius: 4px;
         pointer-events: none; display: none; font-variant-numeric: tabular-nums; }
-      .hint { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); background: #1b2421;
-        color: #f3f5f2; padding: 8px 14px; border-radius: 999px; pointer-events: none;
+      .hint { position: fixed; left: 50%; top: 18px; transform: translateX(-50%); background: #111314;
+        color: #EEF6F0; padding: 8px 14px; border-radius: 999px; pointer-events: none;
         box-shadow: 0 4px 16px rgba(0,0,0,.25); }
-      .hint kbd { font: inherit; background: #3a4a45; border-radius: 4px; padding: 1px 6px; }
+      .hint kbd { font: inherit; background: #39444D; border-radius: 4px; padding: 1px 6px; }
     </style>
     <div class="layer" tabindex="-1">
       <div class="shade" data-s="t"></div><div class="shade" data-s="b"></div>

@@ -4,9 +4,13 @@ All notable changes to OpenSnap are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-12-14
+## [1.0.0] - 2026-12-28
 
 First release.
+
+### Design
+
+- Nirmal Design System Ichimatsu across popup, editor, settings and project site. Day, Night, Evening and Bright sun extension appearance; local-only styles with no network requests. Annotation and export colors remain independent.
 
 ### Added
 
