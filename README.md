@@ -28,6 +28,10 @@
 
 Most screenshot extensions capture for free and charge for editing and export. OpenSnap gives you every tool and every export format for free, and it works entirely in your browser. Screenshots are never sent to a server, because there isn't one.
 
+## Appearance
+
+OpenSnap uses the locally bundled [Nirmal Design System Ichimatsu](https://design-system.nirmalad.com.np/) theme. Choose Day, Night, Evening or Bright sun in Settings. This never changes the colors of your image or annotations. See [theme attribution](src/design/README.md).
+
 ## Features
 
 **Capture**
@@ -41,7 +45,7 @@ Most screenshot extensions capture for free and charge for editing and export. O
 - Text with an automatic outline so it reads on any background
 - Highlighter that tints like a real marker
 - Numbered steps for how-to guides
-- Blur that pixelates the area in the saved file, so hidden text can't be recovered from it
+- Blur that pixelates the area in the saved file. Use an opaque cover for sensitive data rather than relying on blur.
 - Crop, with rule-of-thirds guides
 - Select, move, resize, recolor, nudge with arrow keys and delete any annotation
 - Unlimited undo and redo, zoom, and annotations that survive a page reload

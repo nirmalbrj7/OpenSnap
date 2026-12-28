@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="day">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OpenSnap editor</title>
   <link rel="icon" href="../icons/icon-32.png">
+  <link rel="stylesheet" href="../design/ichimatsu.css">
   <link rel="stylesheet" href="editor.css">
 </head>
 <body>
@@ -15,33 +16,33 @@
     </div>
     <p class="doc-title" id="doc-title" title=""></p>
     <div class="group" role="group" aria-label="History">
-      <button class="icon-btn" id="undo" aria-label="Undo (Ctrl+Z)" title="Undo (Ctrl+Z)" disabled>
-        <svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+      <button class="icon-btn nds-icon-btn" id="undo" aria-label="Undo (Ctrl+Z)" title="Undo (Ctrl+Z)" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
       </button>
-      <button class="icon-btn" id="redo" aria-label="Redo (Ctrl+Shift+Z)" title="Redo (Ctrl+Shift+Z)" disabled>
-        <svg viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>
+      <button class="icon-btn nds-icon-btn" id="redo" aria-label="Redo (Ctrl+Shift+Z)" title="Redo (Ctrl+Shift+Z)" disabled>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg>
       </button>
     </div>
     <div class="group zoom" role="group" aria-label="Zoom">
-      <button class="icon-btn" id="zoom-out" aria-label="Zoom out (-)" title="Zoom out (-)">
-        <svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
+      <button class="icon-btn nds-icon-btn" id="zoom-out" aria-label="Zoom out (-)" title="Zoom out (-)">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg>
       </button>
-      <button class="zoom-value" id="zoom-fit" title="Fit to window (Ctrl+0)">100%</button>
-      <button class="icon-btn" id="zoom-in" aria-label="Zoom in (+)" title="Zoom in (+)">
-        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
+      <button class="zoom-value nds-btn nds-btn--ghost" id="zoom-fit" title="Fit to window (Ctrl+0)">100%</button>
+      <button class="icon-btn nds-icon-btn" id="zoom-in" aria-label="Zoom in (+)" title="Zoom in (+)">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
       </button>
     </div>
     <div class="group export" role="group" aria-label="Export">
-      <button class="btn" id="copy" title="Copy image (Ctrl+C)">Copy</button>
+      <button class="btn nds-btn nds-btn--secondary" id="copy" title="Copy image (Ctrl+C)">Copy</button>
       <div class="save">
-        <button class="btn primary" id="download" title="Download (Ctrl+S)">Download</button>
+        <button class="btn nds-btn nds-btn--primary" id="download" title="Download (Ctrl+S)">Download</button>
         <label class="visually-hidden" for="format">File format</label>
-        <select id="format">
+        <span class="nds-field__control"><select class="nds-field__select native-select" id="format">
           <option value="png">PNG</option>
           <option value="jpeg">JPEG</option>
           <option value="webp">WebP</option>
           <option value="pdf">PDF</option>
-        </select>
+        </select></span>
       </div>
     </div>
   </header>
@@ -57,8 +58,8 @@
     </div>
     <div class="rail-sep"></div>
     <div class="sizes" role="radiogroup" aria-label="Stroke and text size" id="sizes"></div>
-    <button class="toggle" id="fill" aria-pressed="false" title="Filled shapes (F)" aria-label="Filled shapes (F)">
-      <svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg>
+    <button class="toggle nds-icon-btn" id="fill" aria-pressed="false" title="Filled shapes (F)" aria-label="Filled shapes (F)">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg>
     </button>
   </nav>
 
@@ -68,17 +69,17 @@
       <canvas id="overlay"></canvas>
     </div>
 
-    <section class="empty" id="empty" hidden>
+    <section class="empty nds-card" id="empty" hidden>
       <h1>Annotate an image</h1>
       <p>Drop an image here, paste one with Ctrl+V, or choose a file. To take a screenshot, use the OpenSnap button in your toolbar.</p>
-      <label class="btn primary file-btn">Choose an image<input type="file" id="file" accept="image/*"></label>
+      <label class="btn nds-btn nds-btn--primary file-btn">Choose an image<input type="file" id="file" accept="image/*"></label>
     </section>
 
-    <div class="cropbar" id="cropbar" hidden>
+    <div class="cropbar nds-card" id="cropbar" hidden>
       <span>Drag to choose the part to keep.</span>
-      <button class="btn" id="crop-reset">Show whole image</button>
-      <button class="btn" id="crop-cancel">Cancel</button>
-      <button class="btn primary" id="crop-apply">Apply crop</button>
+      <button class="btn nds-btn nds-btn--secondary" id="crop-reset">Show whole image</button>
+      <button class="btn nds-btn nds-btn--secondary" id="crop-cancel">Cancel</button>
+      <button class="btn nds-btn nds-btn--primary" id="crop-apply">Apply crop</button>
     </div>
   </main>
 

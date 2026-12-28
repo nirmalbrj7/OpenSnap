@@ -1,10 +1,17 @@
+import { initAppearance } from '../design/appearance.js';
 import { loadSettings, saveSettings } from '../lib/settings.js';
+
+void initAppearance(document.getElementById('appearance'));
 
 const form = document.getElementById('form');
 const saved = document.getElementById('saved');
 let timer = null;
 
 function showOutputs() {
+  for (const input of form.querySelectorAll('input[type=range]')) {
+    const percent = (Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min)) * 100;
+    input.style.setProperty('--nds-fill', percent + '%');
+  }
   document.getElementById('quality-out').textContent = `${Math.round(form.quality.value * 100)}%`;
   document.getElementById('delay-out').textContent = `${form.frameDelay.value} ms`;
 }
@@ -25,6 +32,7 @@ async function init() {
     const name = document.createElement('span');
     name.textContent = c.description;
     const key = document.createElement('kbd');
+    key.className = 'nds-kbd';
     key.textContent = c.shortcut || 'Not set';
     li.append(name, key);
     list.append(li);

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="day">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,10 +11,11 @@
 <meta property="og:type" content="website">
 <link rel="icon" href="images/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="images/icon-512.png">
+<link rel="stylesheet" href="ichimatsu.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip nds-skiplink" href="#main">Skip to content</a>
 
 <header class="bar">
   <div class="wrap bar-inner">
@@ -29,18 +30,19 @@
 
 <main id="main">
   <section class="mat hero">
+    <div class="nds-pattern site-pattern" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-text">
         <h1>Screenshot the whole page, then mark it up.</h1>
-        <p class="lede">OpenSnap is a free, open-source extension for Chrome and Edge. Every annotation tool and every export format is included, with no account, watermark or upload.</p>
+        <p class="lede">OpenSnap is a free, open-source extension for Chrome and Edge. Every annotation tool and every export format is included, with no account, watermark or upload. The Ichimatsu interface supports Day, Night, Evening and Bright sun.</p>
         <div class="actions">
-          <a class="button primary" href="{{zipUrl}}">Download OpenSnap {{version}}</a>
-          <a class="button ghost" href="{{repo}}">View the source</a>
+          <a class="button nds-btn nds-btn--primary nds-btn--lg" href="{{zipUrl}}">Download OpenSnap {{version}}</a>
+          <a class="button nds-btn nds-btn--secondary nds-btn--lg" href="{{repo}}">View the source</a>
         </div>
         <p class="small">Free under the MIT license. Store listings aren't live yet, so you install it from the zip in a few steps.</p>
       </div>
       <figure class="shot">
-        <img src="images/editor.png" width="1600" height="966" alt="The OpenSnap editor. A travel booking page has its email and card number blurred, a button boxed in red with an arrow and a note, and a trip highlighted with a numbered step.">
+        <img src="images/editor.png" width="1280" height="860" alt="The OpenSnap editor. A travel booking page has its email and card number blurred, a button boxed in red with an arrow and a note, and a trip highlighted with a numbered step.">
       </figure>
     </div>
   </section>
@@ -63,10 +65,10 @@
             <dd>Exactly what's on screen, at your display's full sharpness.</dd>
           </div>
         </dl>
-        <p>Each one has a shortcut: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd> for the full page, <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> to select an area and <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> for the visible part. On a Mac, use <kbd>Option</kbd> in place of <kbd>Alt</kbd>.</p>
+        <p>Each one has a shortcut: <kbd class="nds-kbd">Alt</kbd>+<kbd class="nds-kbd">Shift</kbd>+<kbd class="nds-kbd">F</kbd> for the full page, <kbd class="nds-kbd">Alt</kbd>+<kbd class="nds-kbd">Shift</kbd>+<kbd class="nds-kbd">S</kbd> to select an area and <kbd class="nds-kbd">Alt</kbd>+<kbd class="nds-kbd">Shift</kbd>+<kbd class="nds-kbd">V</kbd> for the visible part. On a Mac, use <kbd class="nds-kbd">Option</kbd> in place of <kbd class="nds-kbd">Alt</kbd>.</p>
       </div>
       <figure class="popup">
-        <img src="images/popup.png" width="560" height="558" alt="The OpenSnap toolbar popup with buttons for visible part, full page and select area, each with its shortcut.">
+        <img src="images/popup.png" width="280" height="315" alt="The OpenSnap toolbar popup with buttons for visible part, full page and select area, each with its shortcut.">
       </figure>
     </div>
   </section>
@@ -76,14 +78,14 @@
       <h2 id="annotate">Point things out, then hide what's private</h2>
       <p class="intro">Every tool has a single-key shortcut, the same ones shown in the editor.</p>
       <ul class="keys">
-        <li><kbd>A</kbd> <span><strong>Arrow</strong> to point at a button, a number or a mistake.</span></li>
-        <li><kbd>R</kbd> <span><strong>Rectangle</strong> and <kbd>O</kbd> ellipse, outlined or filled.</span></li>
-        <li><kbd>L</kbd> <span><strong>Line</strong> and <kbd>P</kbd> freehand pen.</span></li>
-        <li><kbd>T</kbd> <span><strong>Text</strong> with an outline that reads on any background.</span></li>
-        <li><kbd>H</kbd> <span><strong>Highlighter</strong> that tints like a real marker.</span></li>
-        <li><kbd>N</kbd> <span><strong>Numbered steps</strong> for how-to guides.</span></li>
-        <li><kbd>B</kbd> <span><strong>Blur</strong> that pixelates the saved file, so hidden text can't be recovered.</span></li>
-        <li><kbd>C</kbd> <span><strong>Crop</strong> with rule-of-thirds guides.</span></li>
+        <li><kbd class="nds-kbd">A</kbd> <span><strong>Arrow</strong> to point at a button, a number or a mistake.</span></li>
+        <li><kbd class="nds-kbd">R</kbd> <span><strong>Rectangle</strong> and <kbd class="nds-kbd">O</kbd> ellipse, outlined or filled.</span></li>
+        <li><kbd class="nds-kbd">L</kbd> <span><strong>Line</strong> and <kbd class="nds-kbd">P</kbd> freehand pen.</span></li>
+        <li><kbd class="nds-kbd">T</kbd> <span><strong>Text</strong> with an outline that reads on any background.</span></li>
+        <li><kbd class="nds-kbd">H</kbd> <span><strong>Highlighter</strong> that tints like a real marker.</span></li>
+        <li><kbd class="nds-kbd">N</kbd> <span><strong>Numbered steps</strong> for how-to guides.</span></li>
+        <li><kbd class="nds-kbd">B</kbd> <span><strong>Blur</strong> that pixelates the area in the saved file. For sensitive data, use an opaque cover instead of relying on blur.</span></li>
+        <li><kbd class="nds-kbd">C</kbd> <span><strong>Crop</strong> with rule-of-thirds guides.</span></li>
       </ul>
       <p>Move, resize, recolor or delete any mark after you draw it. Undo and redo have no limit, and your marks are still there if you reload the editor.</p>
     </div>
@@ -131,7 +133,7 @@
   <section class="band paper-2" aria-labelledby="source">
     <div class="wrap narrow">
       <h2 id="source">Open source</h2>
-      <p>OpenSnap is plain JavaScript with no runtime dependencies, so the code you read is the code that runs. It's released under the <a href="{{repo}}/blob/main/LICENSE">MIT license</a>.</p>
+      <p>OpenSnap is plain JavaScript with locally bundled <a href="https://design-system.nirmalad.com.np/">Ichimatsu styles</a> from Nirmal Design System (<a href="NDS-LICENSE">Apache 2.0</a>; <a href="NDS-NOTICE">notice</a>). It's released under the <a href="{{repo}}/blob/main/LICENSE">MIT license</a>.</p>
       <ul class="links">
         <li><a href="{{repo}}/issues/new?template=bug_report.yml">Report a bug</a></li>
         <li><a href="{{repo}}/issues/new?template=feature_request.yml">Suggest a feature</a></li>

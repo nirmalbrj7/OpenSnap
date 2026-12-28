@@ -1,9 +1,16 @@
+import { initAppearance } from '../design/appearance.js';
+
+void initAppearance();
+
 const status = document.getElementById('status');
 const buttons = [...document.querySelectorAll('.mode')];
 
 function say(text, isError = false) {
   status.textContent = text;
   status.classList.toggle('error', isError);
+  status.classList.toggle('nds-banner', !!text);
+  status.classList.toggle('nds-banner--danger', isError);
+  status.classList.toggle('nds-banner--info', !!text && !isError);
 }
 
 async function showShortcuts() {

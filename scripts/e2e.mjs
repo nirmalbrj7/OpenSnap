@@ -290,6 +290,28 @@ try {
     assert.ok(changed);
   });
 
+  await step('Ichimatsu appearance does not alter image exports', async () => {
+    const before = await editor.evaluate(async () => {
+      const blob = await window.__opensnapEditor.exportBlob('png');
+      return [...new Uint8Array(await crypto.subtle.digest('SHA-256', await blob.arrayBuffer()))];
+    });
+    for (const mode of ['night', 'evening', 'bright', 'day']) {
+      await worker.evaluate((value) => chrome.storage.local.set({ opensnapAppearance: value }), mode);
+      await editor.waitForFunction((value) => document.documentElement.dataset.theme === value, {}, mode);
+      const after = await editor.evaluate(async () => {
+        const blob = await window.__opensnapEditor.exportBlob('png');
+        return [...new Uint8Array(await crypto.subtle.digest('SHA-256', await blob.arrayBuffer()))];
+      });
+      assert.deepEqual(after, before);
+    }
+    await editor.focus('.tool[aria-checked="true"]');
+    await editor.keyboard.press('ArrowDown');
+    const selected = await editor.$eval('.tool[aria-checked="true"]', (el) => el === document.activeElement && el.tabIndex === 0);
+    assert.ok(selected, 'radio group arrow keys move the selected tool and focus');
+    await editor.keyboard.press('Escape');
+    await editor.click('#zoom-fit');
+  });
+
   await step('undo and redo', async () => {
     await editor.keyboard.down('Control');
     await editor.keyboard.press('z');
@@ -387,6 +409,11 @@ try {
     watch(options, 'options');
     await options.goto(`chrome-extension://${extId}/options/options.html`);
     await options.waitForFunction(() => document.querySelectorAll('#shortcuts li').length === 3);
+    for (const mode of ['night', 'evening', 'bright', 'day']) {
+      await options.select('#appearance', mode);
+      await options.waitForFunction((value) => document.documentElement.dataset.theme === value, {}, mode);
+      await options.waitForFunction(async (value) => (await chrome.storage.local.get('opensnapAppearance')).opensnapAppearance === value, {}, mode);
+    }
     await options.select('select[name="format"]', 'jpeg');
     await options.waitForFunction(() => document.getElementById('saved').textContent === 'Saved.');
     const stored = await worker.evaluate(() => chrome.storage.local.get('format'));
