@@ -23,7 +23,7 @@ Open a [feature request](https://github.com/nirmalbrj7/opensnap/issues/new?templ
 
 ## Set up the project
 
-You need Node.js 22 or later.
+You need Node.js 22.13+ (22.x) or 24+.
 
 ```bash
 git clone https://github.com/nirmalbrj7/opensnap.git

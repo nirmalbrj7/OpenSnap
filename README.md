@@ -141,7 +141,7 @@ There are no host permissions, so OpenSnap can't read pages in the background.
 
 ## Develop
 
-Requirements: Node.js 22 or later.
+Requirements: Node.js 22.13+ (22.x) or 24+.
 
 ```bash
 npm install          # also downloads Chrome for Testing for the browser tests
